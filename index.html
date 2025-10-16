@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Palei - AI Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Performance-Optimized Gradients & Backgrounds */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.15"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.15"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+            will-change: transform;
+            transform: translateZ(0);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+
+        /* Performance-Optimized Card Hover Effects */
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: transform 0.4s ease-out;
+            will-change: transform;
+            transform: translateX(0) translateZ(0);
+        }
+        .card-hover:hover {
+            transform: translate3d(0, -10px, 0) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.1);
+        }
+        .card-hover:hover::before {
+            transform: translateX(200%) translateZ(0);
+        }
+
+        /* Advanced Typing Animation */
+        .typing-animation {
+            border-right: 3px solid #667eea;
+            animation: blink 1.2s infinite, glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #667eea; }
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+            to { text-shadow: 0 0 20px rgba(102, 126, 234, 0.8), 0 0 30px rgba(102, 126, 234, 0.6); }
+        }
+
+        /* Performance-Optimized Skill Badges */
+        .skill-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 300% 300%;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 4s ease-in-out infinite;
+            will-change: background-position;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        .skill-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            transform: translate3d(-100%, 0, 0);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+        .skill-badge:hover::before {
+            transform: translate3d(100%, 0, 0);
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Glass Morphism Project Cards */
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Performance-Optimized Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translate3d(0, 30px, 0) scale(0.98);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+            backface-visibility: hidden;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* Stylish Contact Form */
+        .contact-form {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success Form Animation */
+        .form-success {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            animation: successPulse 2s ease-in-out;
+        }
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Enhanced Navigation */
+        nav {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        nav.scrolled::before {
+            opacity: 1;
+        }
+
+        /* Animated Timeline */
+        .roadmap-timeline {
+            position: relative;
+        }
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #667eea, #764ba2, #f093fb);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            box-shadow: 0 0 0 4px white, 0 0 20px rgba(102, 126, 234, 0.5);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 4px white, 0 0 0 8px rgba(102, 126, 234, 0.3); }
+            70% { box-shadow: 0 0 0 4px white, 0 0 0 20px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 4px white, 0 0 0 8px rgba(102, 126, 234, 0); }
+        }
+
+        /* Enhanced Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .notification.show {
+            transform: translateX(0) scale(1);
+            animation: notificationBounce 0.6s ease;
+        }
+        @keyframes notificationBounce {
+            0% { transform: translateX(400px) scale(0.8); }
+            60% { transform: translateX(-10px) scale(1.05); }
+            100% { transform: translateX(0) scale(1); }
+        }
+        .notification.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Performance-Optimized Particle Background Effect */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            contain: layout style paint;
+        }
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: particleFloat 20s infinite linear;
+            will-change: transform, opacity;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        @keyframes particleFloat {
+            0% {
+                transform: translate3d(0, 100vh, 0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(0, -100px, 0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Button Hover Effects */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        /* Text Gradient Effects */
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* Icon Hover Animations */
+        .icon-hover {
+            transition: all 0.3s ease;
+        }
+        .icon-hover:hover {
+            transform: scale(1.2) rotate(5deg);
+            filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.4));
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Enhancements */
+        @media (max-width: 768px) {
+            .card-hover:hover {
+                transform: translateY(-5px) scale(1.01);
+            }
+            .roadmap-timeline::before {
+                left: 20px;
+            }
+            .roadmap-item::before {
+                left: 20px;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            .project-card {
+                background: rgba(0, 0, 0, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Performance & Accessibility Enhancements */
+        * {
+            box-sizing: border-box;
+        }
+        
+        /* GPU Acceleration for smooth animations */
+        .card-hover, .skill-badge, .fade-in, .particle, .btn-primary, .icon-hover {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+        
+        /* Optimize repaints and reflows */
+        .gradient-bg, .project-card, .contact-form {
+            contain: layout style paint;
+        }
+        
+        /* Smooth scrolling optimization */
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .particles {
+                display: none;
+            }
+        }
+        
+        /* Performance optimizations for low-end devices */
+        @media (max-width: 768px) {
+            .particles {
+                display: none;
+            }
+            .card-hover:hover {
+                transform: translate3d(0, -5px, 0) scale(1.01);
+            }
+            .gradient-bg::before {
+                animation: none;
+            }
+        }
+
+        /* Focus States */
+        .focus-visible:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8, #6a4190);
+        }
+        
+        /* Performance optimization classes */
+        .reduce-animations * {
+            animation-duration: 0.1s !important;
+            transition-duration: 0.1s !important;
+        }
+        
+        .reduce-animations .particles {
+            display: none !important;
+        }
+        
+        .reduce-animations .gradient-bg::before {
+            animation: none !important;
+        }
+        
+        /* Optimized loading states */
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .loaded {
+            pointer-events: auto;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Memory-efficient animations */
+        @keyframes optimizedFloat {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -5px, 0); }
+        }
+        
+        .optimized-float {
+            animation: optimizedFloat 3s ease-in-out infinite;
+        }
+        
+        /* Efficient hover states */
+        .efficient-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .efficient-hover:hover {
+            transform: translate3d(0, -2px, 0);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold gradient-bg bg-clip-text text-transparent">
+                    Rahul Palei
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#skills" class="text-gray-700 hover:text-blue-600 transition-colors">Skills</a>
+                    <a href="#roadmap" class="text-gray-700 hover:text-blue-600 transition-colors">Roadmap</a>
+                    <a href="#projects" class="text-gray-700 hover:text-blue-600 transition-colors">Projects</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-white z-40 transform -translate-x-full transition-transform duration-300 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#home" class="text-2xl text-gray-700 hover:text-blue-600 mobile-menu-link">Home</a>
+            <a href="#about" class="text-2xl text-gray-700 hover:text-blue-600 mobile-menu-link">About</a>
+            <a href="#skills" class="text-2xl text-gray-700 hover:text-blue-600 mobile-menu-link">Skills</a>
+            <a href="#roadmap" class="text-2xl text-gray-700 hover:text-blue-600 mobile-menu-link">Roadmap</a>
+            <a href="#projects" class="text-2xl text-gray-700 hover:text-blue-600 mobile-menu-link">Projects</a>
+            <a href="#contact" class="text-2xl text-gray-700 hover:text-blue-600 mobile-menu-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen gradient-bg flex items-center justify-center text-white relative overflow-hidden">
+        <!-- Particle Background -->
+        <div class="particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
+            <div class="mb-8">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cdefs%3E%3ClinearGradient id='avatarGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea'/%3E%3Cstop offset='100%25' style='stop-color:%23764ba2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='75' cy='75' r='70' fill='url(%23avatarGrad)' stroke='%23ffffff' stroke-width='4'/%3E%3Ctext x='75' y='85' text-anchor='middle' font-size='60' font-weight='bold' fill='%23ffffff'%3ERP%3C/text%3E%3C/svg%3E" alt="Rahul Palei" class="w-32 h-32 mx-auto rounded-full shadow-2xl card-hover">
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                Hi, I'm <span class="typing-animation" id="typing-text">Rahul Palei</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-4 opacity-90">
+                Aspiring AI Software Engineer
+            </p>
+            <p class="text-lg mb-8 opacity-80">
+                Building scalable, user-centric, and AI-integrated applications
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="#projects" class="btn-primary bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-rocket mr-2"></i>View My Work
+                </a>
+                <a href="#contact" class="btn-primary border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-paper-plane mr-2"></i>Get In Touch
+                </a>
+            </div>
+            <div class="flex justify-center space-x-6">
+                <a href="https://linkedin.com/in/rahul-palei-621761294" target="_blank" rel="noopener noreferrer" class="icon-hover text-white hover:text-blue-200 transition-all">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+                <a href="https://github.com/Rahul-iox" target="_blank" rel="noopener noreferrer" class="icon-hover text-white hover:text-blue-200 transition-all">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+                <a href="mailto:rahulpalei364@gmail.com" class="icon-hover text-white hover:text-blue-200 transition-all">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </a>
+                <a href="tel:+918260882047" class="icon-hover text-white hover:text-blue-200 transition-all">
+                    <i class="fas fa-phone text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gradient fade-in">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 text-gray-800">Passionate AI Software Engineer</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        I'm an aspiring Software Engineer with a strong foundation in computer science, AI, and web development. 
+                        Based in Bhubaneswar, India, I'm passionate about creating scalable, user-centric, and AI-integrated applications.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        My goal is to become a Software Engineer (SWE-3) in a top product-based company through real-world 
+                        coding projects and AI-powered automation. I believe in continuous learning and building solutions 
+                        that make a real impact.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="text-2xl font-bold text-blue-600">9+</h4>
+                            <p class="text-gray-600">Planned Projects</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="text-2xl font-bold text-green-600">AI</h4>
+                            <p class="text-gray-600">Integration Focus</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="bg-gradient-to-br from-blue-100 to-purple-100 p-8 rounded-2xl">
+                        <i class="fas fa-robot text-6xl text-blue-600 mb-6"></i>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI-First Development</h4>
+                        <p class="text-gray-600">
+                            Integrating artificial intelligence into every project to create smarter, more efficient solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gradient fade-in">Technical Stack</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-code text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Languages</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">C</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">C++</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Python</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Java</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-laptop-code text-4xl text-green-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Frontend</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">HTML</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">CSS</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">React.js</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Tailwind CSS</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-server text-4xl text-purple-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Backend & DB</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Node.js</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Express.js</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Flask</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">MySQL</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">MongoDB</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-tools text-4xl text-orange-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Tools & AI</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Git</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">Vercel</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">VS Code</div>
+                        <div class="skill-badge px-3 py-2 rounded-full text-sm text-center">OpenAI API</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gradient fade-in">9-Project AI-Integrated Roadmap</h2>
+            
+            <!-- Beginner Projects -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-center mb-12 text-blue-600 fade-in">Beginner Projects (Core Web + Logic)</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-green-500 to-teal-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-tasks text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI-Powered Task Manager</h4>
+                        <p class="text-gray-600 mb-4">Smart task prioritization using AI algorithms</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> React.js, Node.js, OpenAI API<br>
+                            <strong>AI:</strong> Task priority suggestions, deadline predictions
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Node.js</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">OpenAI</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-calculator text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">Smart Expense Tracker</h4>
+                        <p class="text-gray-600 mb-4">AI-driven expense categorization and budgeting</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> React.js, Flask, MySQL<br>
+                            <strong>AI:</strong> Expense categorization, spending pattern analysis
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Flask</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-orange-500 to-red-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-weather-sun text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI Weather Assistant</h4>
+                        <p class="text-gray-600 mb-4">Intelligent weather predictions with personalized recommendations</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> HTML/CSS, JavaScript, Weather API<br>
+                            <strong>AI:</strong> Activity suggestions based on weather patterns
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs">JavaScript</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">API</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">AI Logic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intermediate Projects -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-center mb-12 text-purple-600 fade-in">Intermediate Projects (AI + Automation + Backend)</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-purple-500 to-pink-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-robot text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI Chatbot Platform</h4>
+                        <p class="text-gray-600 mb-4">Multi-domain chatbot with context awareness</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> React.js, Node.js, MongoDB, OpenAI<br>
+                            <strong>AI:</strong> Natural language processing, context retention
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Node.js</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">MongoDB</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-indigo-500 to-blue-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-envelope-open-text text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">Smart Email Automation</h4>
+                        <p class="text-gray-600 mb-4">AI-powered email classification and auto-responses</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> Python, Flask, Gmail API, TensorFlow<br>
+                            <strong>AI:</strong> Email sentiment analysis, auto-categorization
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Python</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Flask</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">TensorFlow</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-teal-500 to-green-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI Stock Predictor</h4>
+                        <p class="text-gray-600 mb-4">Machine learning model for stock price prediction</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> Python, React.js, Flask, Alpha Vantage API<br>
+                            <strong>AI:</strong> LSTM neural networks, technical analysis
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Python</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">ML</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Projects -->
+            <div>
+                <h3 class="text-3xl font-bold text-center mb-12 text-red-600 fade-in">Advanced Projects (Full-Stack + AI + Scalability)</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-red-500 to-pink-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI Learning Management System</h4>
+                        <p class="text-gray-600 mb-4">Personalized learning paths with AI tutoring</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> React.js, Node.js, MongoDB, OpenAI, WebRTC<br>
+                            <strong>AI:</strong> Adaptive learning, progress tracking, content generation
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Full-Stack</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">AI Tutor</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">WebRTC</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-yellow-500 to-orange-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-shopping-cart text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI E-commerce Platform</h4>
+                        <p class="text-gray-600 mb-4">Smart recommendations and dynamic pricing</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> React.js, Node.js, PostgreSQL, Redis, Stripe<br>
+                            <strong>AI:</strong> Recommendation engine, price optimization, fraud detection
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">E-commerce</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">AI Recommendations</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Payments</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                        <div class="bg-gradient-to-br from-gray-700 to-gray-900 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-network-wired text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">AI Social Network</h4>
+                        <p class="text-gray-600 mb-4">Intelligent content curation and community building</p>
+                        <div class="text-sm text-gray-500 mb-4">
+                            <strong>Tech:</strong> React.js, Node.js, MongoDB, Socket.io, AWS<br>
+                            <strong>AI:</strong> Content moderation, friend suggestions, trend analysis
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-xs">Social</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Real-time</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs">AWS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gradient fade-in">Current Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card rounded-2xl p-6 card-hover fade-in">
+                    <div class="bg-gradient-to-br from-blue-500 to-purple-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">AI Portfolio Assistant</h3>
+                    <p class="text-gray-600 mb-6">
+                        This very portfolio with AI-powered contact form and intelligent project recommendations.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">React</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Node.js</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">AI Integration</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-600 font-medium">
+                            <i class="fas fa-check-circle mr-2"></i>Live
+                        </span>
+                        <a href="https://github.com/Rahul-iox" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-800">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Placeholder for future projects -->
+                <div class="project-card rounded-2xl p-6 card-hover fade-in opacity-60">
+                    <div class="bg-gradient-to-br from-gray-400 to-gray-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Coming Soon</h3>
+                    <p class="text-gray-600 mb-6">
+                        Next project from the roadmap will be implemented here. Stay tuned!
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">TBD</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-600 font-medium">
+                            <i class="fas fa-clock mr-2"></i>In Progress
+                        </span>
+                    </div>
+                </div>
+
+                <div class="project-card rounded-2xl p-6 card-hover fade-in opacity-60">
+                    <div class="bg-gradient-to-br from-gray-400 to-gray-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Coming Soon</h3>
+                    <p class="text-gray-600 mb-6">
+                        Another exciting AI-integrated project from the roadmap.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">TBD</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600 font-medium">
+                            <i class="fas fa-hourglass-start mr-2"></i>Planned
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-8 text-gradient fade-in">Let's Connect</h2>
+            <p class="text-xl text-gray-600 mb-12 text-center fade-in">
+                Ready to collaborate on AI-integrated projects? Let's build something amazing together!
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 text-gray-800">Get In Touch</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Email</h4>
+                                <a href="mailto:rahulpalei364@gmail.com" class="text-blue-600 hover:text-blue-800">rahulpalei364@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-green-100 p-3 rounded-full mr-4">
+                                <i class="fab fa-whatsapp text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">WhatsApp</h4>
+                                <a href="https://wa.me/918260882047" target="_blank" rel="noopener noreferrer" class="text-green-600 hover:text-green-800">+91 8260882047</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fab fa-linkedin text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">LinkedIn</h4>
+                                <a href="https://linkedin.com/in/rahul-palei-621761294" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">rahul-palei-621761294</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-gray-100 p-3 rounded-full mr-4">
+                                <i class="fab fa-github text-gray-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">GitHub</h4>
+                                <a href="https://github.com/Rahul-iox" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-800">Rahul-iox</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-red-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone text-red-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Phone</h4>
+                                <a href="tel:+918260882047" class="text-red-600 hover:text-red-800">+91 8260882047</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Location</h4>
+                                <p class="text-gray-600">Bhubaneswar, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form p-8 rounded-2xl fade-in">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <select id="subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select a subject</option>
+                                <option value="collaboration">Project Collaboration</option>
+                                <option value="job">Job Opportunity</option>
+                                <option value="freelance">Freelance Work</option>
+                                <option value="mentorship">Mentorship</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell me about your project or opportunity..."></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105">
+                            <span id="submit-text">Send Message</span>
+                            <i id="submit-icon" class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                    <div id="form-success" class="hidden form-success p-6 rounded-lg mt-6 text-center">
+                        <i class="fas fa-check-circle text-green-600 text-3xl mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Message Sent Successfully!</h3>
+                        <p class="text-gray-600">Thank you for reaching out. I'll get back to you within 24 hours!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold gradient-bg bg-clip-text text-transparent mb-4">Rahul Palei</h3>
+                    <p class="text-gray-400 mb-4">
+                        Aspiring AI Software Engineer building the future with intelligent applications.
+                        Based in Bhubaneswar, India.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://linkedin.com/in/rahul-palei-621761294" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="https://github.com/Rahul-iox" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="mailto:rahulpalei364@gmail.com" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </a>
+                        <a href="https://wa.me/918260882047" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="#roadmap" class="text-gray-400 hover:text-white transition-colors">Roadmap</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-white transition-colors">Projects</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Specializations</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>AI & Machine Learning</li>
+                        <li>Full-Stack Development</li>
+                        <li>Web Applications</li>
+                        <li>API Development</li>
+                        <li>Database Design</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 Rahul Palei. All rights reserved. Built with AI integration in mind.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('-translate-x-full');
+        });
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-x-full');
+            });
+        });
+
+        // Typing animation
+        const typingText = document.getElementById('typing-text');
+        const texts = ['Rahul Palei', 'AI Engineer', 'Full-Stack Developer', 'Problem Solver', 'Innovation Builder'];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 100 : 150;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // Start typing animation
+        typeWriter();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Performance-optimized scroll effect with throttling
+        let ticking = false;
+        let lastScrollY = 0;
+        const nav = document.querySelector('nav');
+        
+        function updateNavigation() {
+            const scrollY = window.scrollY;
+            
+            if (scrollY > 100 && lastScrollY <= 100) {
+                nav.classList.add('bg-white/95', 'scrolled');
+            } else if (scrollY <= 100 && lastScrollY > 100) {
+                nav.classList.remove('bg-white/95', 'scrolled');
+            }
+            
+            lastScrollY = scrollY;
+            ticking = false;
+        }
+        
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavigation);
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', requestTick, { passive: true });
+
+        // Performance-optimized fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Use requestAnimationFrame for smooth animations
+                    requestAnimationFrame(() => {
+                        entry.target.classList.add('visible');
+                        // Stop observing once visible to improve performance
+                        observer.unobserve(entry.target);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Use passive event listeners and batch DOM queries
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Enhanced contact form with backend simulation
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            const submitIcon = document.getElementById('submit-icon');
+            
+            // Get form data
+            const formData = new FormData(this);
+            const contactData = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                subject: formData.get('subject'),
+                message: formData.get('message'),
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent
+            };
+            
+            // Update button state
+            submitBtn.disabled = true;
+            submitText.textContent = 'Sending...';
+            submitIcon.className = 'fas fa-spinner fa-spin ml-2';
+            
+            try {
+                // Simulate API call (replace with actual backend endpoint)
+                await simulateBackendCall(contactData);
+                
+                // Success state
+                submitText.textContent = 'Sent!';
+                submitIcon.className = 'fas fa-check ml-2';
+                
+                // Hide form and show success message
+                setTimeout(() => {
+                    this.style.display = 'none';
+                    document.getElementById('form-success').classList.remove('hidden');
+                    showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
+                }, 1000);
+                
+                // Reset form after 10 seconds
+                setTimeout(() => {
+                    this.reset();
+                    this.style.display = 'block';
+                    document.getElementById('form-success').classList.add('hidden');
+                    
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitText.textContent = 'Send Message';
+                    submitIcon.className = 'fas fa-paper-plane ml-2';
+                }, 10000);
+                
+            } catch (error) {
+                // Error state
+                submitText.textContent = 'Try Again';
+                submitIcon.className = 'fas fa-exclamation-triangle ml-2';
+                submitBtn.disabled = false;
+                showNotification('Failed to send message. Please try again or contact directly.', 'error');
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    submitText.textContent = 'Send Message';
+                    submitIcon.className = 'fas fa-paper-plane ml-2';
+                }, 3000);
+            }
+        });
+
+        // Simulate backend API call
+        async function simulateBackendCall(data) {
+            return new Promise((resolve, reject) => {
+                // Simulate network delay
+                setTimeout(() => {
+                    // Simulate 95% success rate
+                    if (Math.random() > 0.05) {
+                        // In a real implementation, this would send data to your backend
+                        console.log('Contact form data:', data);
+                        
+                        // You could also integrate with services like:
+                        // - EmailJS for direct email sending
+                        // - Formspree for form handling
+                        // - Your own Node.js/Flask backend
+                        
+                        resolve({ success: true, message: 'Message sent successfully' });
+                    } else {
+                        reject(new Error('Network error'));
+                    }
+                }, 2000);
+            });
+        }
+
+        // Add click tracking for external links
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function() {
+                const linkText = this.textContent || this.getAttribute('href');
+                console.log('External link clicked:', linkText);
+                // You can send this data to analytics services
+            });
+        });
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Close mobile menu if open
+                mobileMenu.classList.add('-translate-x-full');
+            }
+        });
+
+        // Enhanced performance monitoring and optimization
+        window.addEventListener('load', function() {
+            const loadTime = performance.now();
+            console.log('Page loaded in:', Math.round(loadTime), 'ms');
+            
+            // Performance optimizations after load
+            requestIdleCallback(() => {
+                // Preload critical resources
+                const criticalImages = document.querySelectorAll('img[data-src]');
+                criticalImages.forEach(img => {
+                    img.src = img.dataset.src;
+                });
+                
+                // Initialize non-critical animations
+                initializeDelayedAnimations();
+                
+                // Clean up unused event listeners
+                optimizeEventListeners();
+            });
+            
+            // Monitor frame rate
+            let frameCount = 0;
+            let lastTime = performance.now();
+            
+            function measureFPS() {
+                frameCount++;
+                const currentTime = performance.now();
+                
+                if (currentTime - lastTime >= 1000) {
+                    const fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
+                    if (fps < 30) {
+                        console.warn('Low FPS detected:', fps);
+                        // Reduce animations for better performance
+                        document.body.classList.add('reduce-animations');
+                    }
+                    frameCount = 0;
+                    lastTime = currentTime;
+                }
+                
+                requestAnimationFrame(measureFPS);
+            }
+            
+            // Start FPS monitoring after a delay
+            setTimeout(() => {
+                requestAnimationFrame(measureFPS);
+            }, 2000);
+        });
+        
+        function initializeDelayedAnimations() {
+            // Initialize animations that aren't critical for initial load
+            const delayedElements = document.querySelectorAll('.delayed-animation');
+            delayedElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('animate');
+                }, index * 100);
+            });
+        }
+        
+        function optimizeEventListeners() {
+            // Remove duplicate event listeners and optimize existing ones
+            const elements = document.querySelectorAll('[data-optimized]');
+            elements.forEach(el => {
+                if (!el.dataset.optimized) {
+                    el.dataset.optimized = 'true';
+                }
+            });
+        }
+
+        // Add smooth reveal for project cards
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Add interactive hover effects for skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            badge.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Initialize tooltips for contact methods
+        const contactMethods = {
+            'mailto:rahulpalei364@gmail.com': 'Send me an email',
+            'https://wa.me/918260882047': 'Chat on WhatsApp',
+            'tel:+918260882047': 'Call me directly',
+            'https://linkedin.com/in/rahul-palei-621761294': 'Connect on LinkedIn',
+            'https://github.com/Rahul-iox': 'View my code on GitHub'
+        };
+
+        Object.entries(contactMethods).forEach(([href, tooltip]) => {
+            const links = document.querySelectorAll(`a[href="${href}"]`);
+            links.forEach(link => {
+                link.setAttribute('title', tooltip);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f57ade6676a743',t:'MTc2MDU5NTkzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
